@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahadev Fabric Care</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #ffd700;
+      color: #000;
+    }
+    header {
+      background: #000;
+      color: #ffd700;
+      padding: 20px;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 15px;
+      color: #ffd700;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    section {
+      padding: 40px 20px;
+    }
+
+    .services-slide {
+      width: 280px;
+      padding: 20px;
+      background: #000;
+      color: #ffd700;
+      border-radius: 12px;
+      position: fixed;
+      top: 140px;
+      right: 20px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      animation: fadeSlide 1s ease-in-out;
+    }
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(-10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      margin: 12px 0;
+      border-radius: 8px;
+      border: 2px solid #000;
+      font-size: 15px;
+    }
+    button {
+      background: #000;
+      color: #ffd700;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 17px;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #222;
+    }
+
+    .account-box {
+      background: #000;
+      color: #ffd700;
+      padding: 25px;
+      border-radius: 12px;
+    }
+
+    @media(max-width: 768px){
+      .services-slide { position: static; margin: 20px auto; }
+      nav a { display: block; margin: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mahadev Fabric Care</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#account">My Account</a>
+      <a href="#quote">Send Quote</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="services-slide" id="serviceSlide"></div>
+
+  <section id="home">
+    <h2>Welcome to Mahadev Fabric Care</h2>
+    <p>Your trusted cleaning experts across Mumbai with premium services.</p>
+  </section>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>Premium quality cleaning & coating services across Mumbai.</p>
+    <iframe width="100%" height="350" style="border-radius:10px" src="https://www.youtube.com/embed/qaJcGdw4wcM?si=5nAuEUPA1MWzXRMG"></iframe>
+  </section>
+
+  <section id="services">
+    <h2>Our Services</h2>
+
+    <h3>Sofa Cleaning</h3>
+    <img src="images/sofa1.jpg" width="250" />
+    <img src="images/sofa2.jpg" width="250" />
+    <img src="images/sofa3.jpg" width="250" />
+    <img src="images/sofa4.jpg" width="250" />
+
+    <h3>Carpet Cleaning</h3>
+    <img src="images/carpet1.jpg" width="250" />
+
+    <h3>Nano Coating</h3>
+    <img src="images/nano1.jpg" width="250" />
+    <img src="images/nano2.jpg" width="250" />
+
+    <h3>Steam Cleaning</h3>
+    <img src="images/steam1.jpg" width="250" />
+  </section>
+
+  <section id="reviews">
+    <h2>Customer Reviews</h2>
+    <div class="review-box">
+      <label>Rating:</label>
+      <select>
+        <option>⭐</option>
+        <option>⭐⭐</option>
+        <option>⭐⭐⭐</option>
+        <option>⭐⭐⭐⭐</option>
+        <option>⭐⭐⭐⭐⭐</option>
+      </select>
+      <textarea placeholder="Write your review..."></textarea>
+      <button onclick="sendReview()">Submit Review</button>
+    </div>
+  </section>
+
+  <section id="account">
+    <h2>My Account</h2>
+    <div class="account-box">
+      <p>Login to track: Work status, pending amount, total bill & completion days.</p>
+      <input id="loginMobile" placeholder="Enter your mobile number" />
+      <button onclick="loginAccount()">Login</button>
+      <div id="accountData"></div>
+    </div>
+  </section>
+
+  <section id="quote">
+    <h2>Send a Quote</h2>
+    <label>Select Service:</label>
+    <select id="serviceSelect">
+      <option>Sofa Cleaning</option>
+      <option>Curtain Cleaning</option>
+      <option>Steam Curtain Cleaning</option>
+      <option>Nano Coating</option>
+      <option>Glass Coating</option>
+      <option>Carpet Cleaning</option>
+      <option>Steam Cleaning</option>
+    </select>
+    <label>Select Date:</label>
+    <input type="date" id="dateSelect" />
+    <textarea id="details" placeholder="Additional details..."></textarea>
+    <button onclick="sendQuote()">Send Quote</button>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p><strong>WhatsApp:</strong> <a href="https://wa.me/9820399529">9820399529</a></p>
+    <p><strong>Email:</strong> mahadevfabriccare@gmail.com</p>
+  </section>
+
+  <script>
+    const services = [
+      "Sofa Cleaning",
+      "Curtain Cleaning",
+      "Steam Curtain Cleaning",
+      "Nano Coating",
+      "Glass Coating",
+      "Carpet Cleaning",
+      "Steam Cleaning"
+    ];
+    let index = 0;
+    function rotateSlide(){
+      document.getElementById('serviceSlide').innerText = services[index];
+      index = (index + 1) % services.length;
+    }
+    rotateSlide();
+    setInterval(rotateSlide, 3000);
+
+    function sendQuote(){
+      alert("Your quote request has been submitted!");
+    }
+    function sendReview(){
+      alert("Review submitted successfully!");
+    }
+    function loginAccount(){
+      document.getElementById("accountData").innerHTML =
+        "<p><strong>Work Status:</strong> In Progress</p>" +
+        "<p><strong>Pending Amount:</strong> ₹500</p>" +
+        "<p><strong>Total Amount:</strong> ₹1500</p>" +
+        "<p><strong>Completion:</strong> 2 days left</p>";
+    }
+  </script>
+</body>
+</html>
